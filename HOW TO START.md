@@ -1,6 +1,12 @@
 # How to use the Attendance Claim Generator
 
-## Start the app (on this laptop)
+## Use it online (easiest)
+Open **https://sbm-attendance-claims.streamlit.app** in any web browser. Nothing to install.
+
+If the page says the app is asleep, click the button to wake it up and wait about a minute.
+(Free apps go to sleep when nobody has used them for a while.)
+
+## Start the app (on this laptop, without internet hosting)
 1. Open the **claim-automation** folder on the Desktop.
 2. Double-click **Start Claim App.bat**.
 3. A black window opens. Wait until your web browser opens the app (the first time takes a few minutes).
@@ -23,6 +29,8 @@ The ZIP contains:
 - the cover letter as Word and as PDF (fest letters include the geotag photo)
 - fest only: one Attachments PDF (certificates, then email approval, then event photos)
 
-## Putting it online (later)
-The app is ready for **Streamlit Community Cloud** (free). That needs a GitHub account.
-Ask for help with this step. It has not been tried online yet.
+## How the online app is set up
+- Hosted free on **Streamlit Community Cloud** (sign in at share.streamlit.io with the BManaswiniRao GitHub account).
+- The code lives at https://github.com/BManaswiniRao/claim-automation (public: code and blank templates only, no student data).
+- Any change saved to GitHub updates the online app automatically within a few minutes.
+- Online, the cover letter PDF is made with LibreOffice, so it can look very slightly different from Word.

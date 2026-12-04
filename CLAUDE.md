@@ -34,8 +34,12 @@ Explain everything in simple words and give exact steps.
 - Attendance % columns: the team types both numbers (in the app or in the uploaded list).
 - Geotag photo goes **only inside the fest cover letter** (under the signature, as in the sample), not in the attachments PDF.
 - Letter dates for the event/claims are taken from the dates in the student list.
-- The app will be hosted **online**. The Word-to-PDF step uses LibreOffice there (`packages.txt`).
+- The app is hosted **online** at https://sbm-attendance-claims.streamlit.app (Streamlit Community Cloud,
+  Python 3.12, deployed from the `main` branch of github.com/BManaswiniRao/claim-automation, which is **public**).
+  Pushing to `main` redeploys it. The Word-to-PDF step uses LibreOffice there (`packages.txt`).
   On a Windows laptop with Microsoft Word it uses Word instead.
+- Because the GitHub project is public: never commit student data, real photos or personal emails.
+  Commits use the GitHub noreply email; template file properties have author fields cleared.
 
 ## How to check work
 - `py -3.12 tests/make_test_outputs.py` creates test files in `test_outputs/` using made-up students.

@@ -74,7 +74,7 @@ with up_col:
 with sample_col:
     st.write("")
     st.download_button("⬇️ Download sample list", sample_list_bytes(),
-                       file_name="sample_student_list.xlsx", use_container_width=True)
+                       file_name="sample_student_list.xlsx", width="stretch")
 
 if upload is not None and upload.file_id != state.last_upload:
     state.last_upload = upload.file_id
@@ -101,7 +101,7 @@ for label in PERIOD_COLS:
 
 students_table = st.data_editor(
     state.students[ALL_COLS], column_config=column_config, num_rows="dynamic",
-    hide_index=True, use_container_width=True, key=f"students_{state.editor_version}")
+    hide_index=True, width="stretch", key=f"students_{state.editor_version}")
 rows, student_problems = table_to_rows(students_table)
 if rows:
     dates_text = plain_text(date_segments([r.day for r in rows]))
@@ -129,7 +129,7 @@ else:
 
 # ---------- Generate ----------
 st.divider()
-if st.button("✅ Generate", type="primary", use_container_width=True):
+if st.button("✅ Generate", type="primary", width="stretch"):
     state.result = None
     claim = Claim(
         claim_type=claim_type, excel_title=excel_title, letter_date=letter_date, rows=rows,
@@ -154,4 +154,4 @@ if state.result:
     zip_name, zip_bytes = state.result
     st.success("Done! Download your claim below and check the files before submitting.")
     st.download_button(f"⬇️ Download {zip_name}", zip_bytes, file_name=zip_name,
-                       mime="application/zip", type="primary", use_container_width=True)
+                       mime="application/zip", type="primary", width="stretch")

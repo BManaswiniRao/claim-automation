@@ -1,0 +1,16 @@
+# Original sample files from the team. They contain real student names,
+# register numbers and photos, so they are never saved into git.
+# The cleaned templates in templates/ are used instead.
+/sample excel.xlsx
+/excel claim sampls.xlsx
+/Cover letter sample.docx
+/word sample claims.docx
+
+# Test files made by tests/make_test_outputs.py (open them to check, don't commit)
+test_outputs/
+
+# Python / Streamlit clutter
+__pycache__/
+*.pyc
+.streamlit/secrets.toml
+~$*

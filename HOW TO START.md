@@ -33,4 +33,7 @@ The ZIP contains:
 - Hosted free on **Streamlit Community Cloud** (sign in at share.streamlit.io with the BManaswiniRao GitHub account).
 - The code lives at https://github.com/BManaswiniRao/claim-automation (public: code and blank templates only, no student data).
 - Any change saved to GitHub updates the online app automatically within a few minutes.
+- **Who can open it:** only specific people (right now just the owner). To add a teammate:
+  share.streamlit.io → the **⋮** next to the app → **Settings** → **Sharing** → type their email under
+  "Invite viewers by email" → **Save changes**. They must sign in with that exact email.
 - Online, the cover letter PDF is made with LibreOffice, so it can look very slightly different from Word.

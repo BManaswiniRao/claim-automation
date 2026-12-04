@@ -13,6 +13,7 @@ sys.path.insert(0, str(ROOT))
 
 from PIL import Image, ImageDraw  # noqa: E402
 
+from claim_tools.attachments import build_attachments_pdf  # noqa: E402
 from claim_tools.cover_letter import make_fest_letter, make_other_letter  # noqa: E402
 from claim_tools.excel_sheet import build_claim_workbook  # noqa: E402
 from claim_tools.models import StudentRow  # noqa: E402
@@ -68,7 +69,30 @@ def make_letters():
         print("PDF:   ", docx_to_pdf(path))
 
 
+def fake_pdf(name, colour):
+    path = fake_image(name, (1240, 1754), colour)
+    pdf_path = path.with_suffix(".pdf")
+    Image.open(path).save(pdf_path, resolution=150)
+    return pdf_path
+
+
+def make_attachments():
+    def as_upload(path):
+        return (path.name, path.read_bytes())
+
+    certificates = [fake_pdf("Certificate 1 (PDF)", "lightyellow"),
+                    fake_image("Certificate 2 (photo)", (1240, 1754), "khaki")]
+    email = [fake_pdf("Email approval", "lightgreen")]
+    photos = [fake_image("Event photo 1 (wide)", (1600, 900), "pink"),
+              fake_image("Event photo 2 (tall)", (900, 1600), "plum")]
+    path = build_attachments_pdf(
+        [[as_upload(p) for p in group] for group in (certificates, email, photos)],
+        OUT / "TEST - Attachments.pdf")
+    print("Attachments PDF:", path)
+
+
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     make_excel()
     make_letters()
+    make_attachments()

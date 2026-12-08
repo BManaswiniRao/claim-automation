@@ -5,4 +5,5 @@ pypdf>=4.0
 pillow>=10.0
 pillow-heif>=0.16
 pandas>=2.0
+anthropic>=2.18
 pywin32; sys_platform == "win32"

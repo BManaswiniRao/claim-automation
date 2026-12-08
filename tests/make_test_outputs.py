@@ -13,6 +13,7 @@ sys.path.insert(0, str(ROOT))
 
 from PIL import Image, ImageDraw  # noqa: E402
 
+from claim_tools.activity_report import ActivityReport, Speaker, fill_report  # noqa: E402
 from claim_tools.attachments import build_attachments_pdf  # noqa: E402
 from claim_tools.cover_letter import make_fest_letter, make_other_letter  # noqa: E402
 from claim_tools.excel_sheet import build_claim_workbook  # noqa: E402
@@ -91,8 +92,43 @@ def make_attachments():
     print("Attachments PDF:", path)
 
 
+def make_activity_reports():
+    def as_upload(path):
+        return (path.name, path.read_bytes())
+
+    photos = [fake_image(f"Activity photo {i}", size, colour) for i, (size, colour) in enumerate(
+        [((1600, 900), "pink"), ((900, 1600), "plum"), ((1200, 1200), "lightblue"),
+         ((1600, 1200), "lightgreen"), ((1000, 800), "khaki")], 1)]
+    poster = fake_image("Poster", (1080, 1528), "orange")
+    report = ActivityReport(
+        activity_type="Valedictory Ceremony", title="Test Fest 2026 - Closing Day",
+        dates=[date(2026, 9, 4)], time="1:45PM - 4:45PM",
+        venue="Main Auditorium, Test Campus", collaboration="Nil",
+        speakers=[Speaker("Ms. Test Speaker", "Managing Director", "Example Company",
+                          "Small acts of goodness"),
+                  Speaker("Dr. Second Speaker", "Professor", "Example University",
+                          "Learning from failure")],
+        participant_type="Students", participant_count="450",
+        highlights=["The ceremony began with an introduction by the emcees.",
+                    "The welcome address was delivered by the coordinator.",
+                    "The chief guest addressed the gathering."],
+        takeaways=["Confidence and optimism matter.", "Resilience helps in solving problems.",
+                   "Small acts of goodness create impact."],
+        summary="The closing ceremony of Test Fest 2026 was held on 4 September 2026. " * 4,
+        follow_up="", organiser="Team Documentation", designation="",
+        photos=[as_upload(p) for p in photos], poster=as_upload(poster))
+    for name, changes in (("TEST - Activity Report.docx", {}),
+                          ("TEST - Activity Report (no speakers, no poster).docx",
+                           {"speakers": [], "poster": None, "photos": report.photos[:2]})):
+        r = ActivityReport(**{**report.__dict__, **changes})
+        path = fill_report(r, OUT / name)
+        print("Report:", path)
+        print("PDF:   ", docx_to_pdf(path))
+
+
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     make_excel()
     make_letters()
     make_attachments()
+    make_activity_reports()

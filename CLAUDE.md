@@ -23,7 +23,7 @@ Explain everything in simple words and give exact steps.
   paragraph per point (takeaways keep the sample's list style). Photos: 2 per row, all the same size
   (centre-cropped 4:3), in a borderless table. Poster after them (optional).
 - Output: ZIP with Word + PDF.
-- "Draft with AI" (`claim_tools/ai_draft.py`) writes Highlights, Key Takeaways and Summary from notes
+- "Draft from notes (AI)" (`claim_tools/ai_draft.py`) writes Highlights, Key Takeaways and Summary from notes
   using Claude (`claude-opus-5-5`). Key: `ANTHROPIC_API_KEY` in Streamlit Secrets (owner adds it; never commit it).
   Without a key the button is disabled and the team types the text.
 

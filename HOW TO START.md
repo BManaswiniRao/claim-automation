@@ -34,7 +34,7 @@ The ZIP contains:
 ## Make an activity report
 1. Choose **Activity report** at the top.
 2. Fill in the general information, speakers (one row each; leave empty for "Nil") and participants.
-3. Type rough notes about what happened, then press **Draft with AI**. It writes the Highlights,
+3. Type rough notes about what happened, then press **Draft from notes (AI)**. It writes the Highlights,
    Key Takeaways and Summary. **Read them and correct anything wrong** before generating.
    (You can also type these three parts yourself, one point per line.)
 4. Upload the photos (required) and the poster (optional).

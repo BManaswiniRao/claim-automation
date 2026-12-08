@@ -10,16 +10,17 @@ from claim_tools.attachments import ALLOWED_TYPES
 from claim_tools.bundle import FEST, OTHER, Claim, build_zip, check_claim
 from claim_tools.dates import date_segments, plain_text
 from claim_tools.pdf_convert import PdfConversionError
-from report_page import report_page
+from report_page import header, report_page
 from claim_tools.student_list import (ALL_COLS, COL_CLASS, COL_DATE, COL_NAME, COL_PHYSICAL,
                                       COL_REG, COL_WITH_CLAIMS, PERIOD_COLS, empty_table,
                                       read_uploaded_list, sample_list_bytes, table_to_rows)
 
 PHOTO_TYPES = ["jpg", "jpeg", "png", "heic", "heif", "webp"]
 
-st.set_page_config(page_title="SBM Claims & Reports", page_icon="📝", layout="wide")
+st.set_page_config(page_title="SBM Claims & Reports", layout="wide")
+header()
 
-CLAIM_PAGE, REPORT_PAGE = "📝 Attendance claim", "📄 Activity report"
+CLAIM_PAGE, REPORT_PAGE = "Attendance claim", "Activity report"
 page = st.radio("What do you want to make?", [CLAIM_PAGE, REPORT_PAGE], horizontal=True)
 if page == REPORT_PAGE:
     report_page()
@@ -37,7 +38,7 @@ def as_files(uploads):
     return [(u.name, u.getvalue()) for u in (uploads or [])]
 
 
-st.title("📝 Attendance Claim Generator")
+st.title("Attendance Claim")
 st.write("Fill in the four steps below, then press **Generate**. "
          "You get one ZIP file with everything ready to submit.")
 
@@ -80,7 +81,7 @@ with up_col:
                               type=["xlsx", "xls", "csv"])
 with sample_col:
     st.write("")
-    st.download_button("⬇️ Download sample list", sample_list_bytes(),
+    st.download_button("Download sample list", sample_list_bytes(),
                        file_name="sample_student_list.xlsx", width="stretch")
 
 if upload is not None and upload.file_id != state.last_upload:
@@ -136,7 +137,7 @@ else:
 
 # ---------- Generate ----------
 st.divider()
-if st.button("✅ Generate", type="primary", width="stretch"):
+if st.button("Generate", type="primary", width="stretch"):
     state.result = None
     claim = Claim(
         claim_type=claim_type, excel_title=excel_title, letter_date=letter_date, rows=rows,
@@ -160,5 +161,5 @@ if st.button("✅ Generate", type="primary", width="stretch"):
 if state.result:
     zip_name, zip_bytes = state.result
     st.success("Done! Download your claim below and check the files before submitting.")
-    st.download_button(f"⬇️ Download {zip_name}", zip_bytes, file_name=zip_name,
+    st.download_button(f"Download {zip_name}", zip_bytes, file_name=zip_name,
                        mime="application/zip", type="primary", width="stretch")

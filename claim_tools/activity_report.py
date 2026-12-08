@@ -93,9 +93,9 @@ def check_report(r: ActivityReport) -> list:
     need(r.participant_type, "Type of Participants")
     need(r.participant_count, "No. of Participants")
     if not [h for h in r.highlights if h.strip()]:
-        problems.append("Please add the Highlights of the Activity (or press 'Draft with AI').")
+        problems.append("Please add the Highlights of the Activity (or press 'Draft from notes (AI)').")
     if not [k for k in r.takeaways if k.strip()]:
-        problems.append("Please add the Key Takeaways (or press 'Draft with AI').")
+        problems.append("Please add the Key Takeaways (or press 'Draft from notes (AI)').")
     need(r.summary, "Summary of the Activity")
     need(r.organiser, "Name of the Organiser")
     for i, s in enumerate(r.speakers, 1):

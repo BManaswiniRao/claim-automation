@@ -3,3 +3,22 @@ gatherUsageStats = false
 
 [server]
 maxUploadSize = 100
+
+[client]
+# hides Streamlit's developer menu items for a cleaner page
+toolbarMode = "minimal"
+
+# Plain, formal look: white page, dark text, one navy accent, serif type, square corners.
+[theme]
+base = "light"
+primaryColor = "#1F3A5F"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F4F5F7"
+textColor = "#1A1A1A"
+linkColor = "#1F3A5F"
+borderColor = "#C9CDD3"
+showWidgetBorder = true
+baseRadius = "none"
+font = "serif"
+headingFont = "serif"
+codeFont = "monospace"

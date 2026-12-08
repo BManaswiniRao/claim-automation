@@ -21,6 +21,17 @@ def _lines(text):
     return [p for p in points if p]
 
 
+def header():
+    """Plain institutional heading shown above every page."""
+    st.markdown(
+        "<div style='text-align:center; line-height:1.4; margin-bottom:0.4rem'>"
+        "<div style='font-size:1.15rem; font-weight:600'>CHRIST (Deemed to be University), Bangalore</div>"
+        "<div style='font-size:1rem'>School of Business and Management</div>"
+        "<div style='font-size:0.9rem; color:#555'>Documentation Team</div></div>",
+        unsafe_allow_html=True)
+    st.divider()
+
+
 def report_page():
     state = st.session_state
     state.setdefault("rep_speakers", pd.DataFrame(columns=SPEAKER_COLS, dtype="string"))
@@ -28,7 +39,7 @@ def report_page():
     for key in ("rep_highlights", "rep_takeaways", "rep_summary"):
         state.setdefault(key, "")
 
-    st.title("📄 Activity Report Generator")
+    st.title("Activity Report")
     st.write("Fill in the steps below, then press **Generate report**. "
              "You get one ZIP with the report as Word and PDF, in the usual format.")
 
@@ -84,7 +95,7 @@ def report_page():
                     "emcees introduced, welcome address by Dr. X (coordinator), chief guest "
                     "Mrs. Y (MD, Z company) spoke about taking risks and small acts of goodness, "
                     "main video shown, prize distribution, vote of thanks by Ms. W, national anthem")
-    if st.button("✨ Draft with AI", disabled=not api_key,
+    if st.button("Draft from notes (AI)", disabled=not api_key,
                  help="Writes the Highlights, Key Takeaways and Summary from your notes. "
                       "You can change the text afterwards."):
         details = "\n".join([
@@ -132,7 +143,7 @@ def report_page():
 
     # ---------- Generate ----------
     st.divider()
-    if st.button("✅ Generate report", type="primary", width="stretch"):
+    if st.button("Generate report", type="primary", width="stretch"):
         state.rep_result = None
         report = ActivityReport(
             activity_type=activity_type, title=title, dates=days, time=time, venue=venue,
@@ -157,5 +168,5 @@ def report_page():
     if state.rep_result:
         zip_name, zip_bytes = state.rep_result
         st.success("Done! Download your report below and check it before submitting.")
-        st.download_button(f"⬇️ Download {zip_name}", zip_bytes, file_name=zip_name,
+        st.download_button(f"Download {zip_name}", zip_bytes, file_name=zip_name,
                            mime="application/zip", type="primary", width="stretch")

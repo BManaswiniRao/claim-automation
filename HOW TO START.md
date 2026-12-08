@@ -1,4 +1,4 @@
-# How to use the Attendance Claim Generator
+# How to use the Claims & Reports app
 
 ## Use it online (easiest)
 Open **https://sbm-attendance-claims.streamlit.app** in any web browser. Nothing to install.
@@ -14,6 +14,8 @@ If the page says the app is asleep, click the button to wake it up and wait abou
 
 If the browser does not open by itself, go to **http://localhost:8501**.
 
+At the top of the page, choose **Attendance claim** or **Activity report**.
+
 ## Make a claim
 1. **Claim type**: choose *Fest* or *Other exemption*.
 2. **Event details**: fill in every box. The grey text in each box shows an example.
@@ -28,6 +30,24 @@ The ZIP contains:
 - the claim Excel (one sheet per date)
 - the cover letter as Word and as PDF (fest letters include the geotag photo)
 - fest only: one Attachments PDF (certificates, then email approval, then event photos)
+
+## Make an activity report
+1. Choose **Activity report** at the top.
+2. Fill in the general information, speakers (one row each; leave empty for "Nil") and participants.
+3. Type rough notes about what happened, then press **Draft with AI**. It writes the Highlights,
+   Key Takeaways and Summary. **Read them and correct anything wrong** before generating.
+   (You can also type these three parts yourself, one point per line.)
+4. Upload the photos (required) and the poster (optional).
+5. Press **Generate report** and download the ZIP (report as Word and PDF).
+
+## Switch on the AI helper (one time, by the app owner)
+The AI helper uses Anthropic's Claude and costs a few cents per report.
+1. Go to **console.anthropic.com**, sign in, add a little credit under **Billing**,
+   then create a key under **API keys** and copy it.
+2. Go to share.streamlit.io → the **⋮** next to the app → **Settings** → **Secrets**.
+3. Paste this line, with your key between the quotes, and press **Save**:
+   `ANTHROPIC_API_KEY = "paste-your-key-here"`
+4. Never put the key in GitHub or send it to anyone.
 
 ## How the online app is set up
 - Hosted free on **Streamlit Community Cloud** (sign in at share.streamlit.io with the BManaswiniRao GitHub account).

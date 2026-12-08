@@ -1,4 +1,4 @@
-"""Attendance Claim Generator: the web page.
+"""Attendance Claim Generator (+ Activity Report page): the web page.
 
 Start it with:  py -3.12 -m streamlit run app.py
 """
@@ -10,13 +10,20 @@ from claim_tools.attachments import ALLOWED_TYPES
 from claim_tools.bundle import FEST, OTHER, Claim, build_zip, check_claim
 from claim_tools.dates import date_segments, plain_text
 from claim_tools.pdf_convert import PdfConversionError
+from report_page import report_page
 from claim_tools.student_list import (ALL_COLS, COL_CLASS, COL_DATE, COL_NAME, COL_PHYSICAL,
                                       COL_REG, COL_WITH_CLAIMS, PERIOD_COLS, empty_table,
                                       read_uploaded_list, sample_list_bytes, table_to_rows)
 
 PHOTO_TYPES = ["jpg", "jpeg", "png", "heic", "heif", "webp"]
 
-st.set_page_config(page_title="Attendance Claim Generator", page_icon="📝", layout="wide")
+st.set_page_config(page_title="SBM Claims & Reports", page_icon="📝", layout="wide")
+
+CLAIM_PAGE, REPORT_PAGE = "📝 Attendance claim", "📄 Activity report"
+page = st.radio("What do you want to make?", [CLAIM_PAGE, REPORT_PAGE], horizontal=True)
+if page == REPORT_PAGE:
+    report_page()
+    st.stop()
 
 # ---------- remembered between clicks ----------
 state = st.session_state

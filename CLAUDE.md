@@ -16,6 +16,17 @@ Explain everything in simple words and give exact steps.
    - Fest only: one attachments PDF in this order: certificates, email approval, event photos
 6. A fest claim with any attachment missing shows an error and nothing is generated.
 
+## Activity Report page (`report_page.py`, chosen at the top of the app)
+- Fills `templates/activity_report_template.docx`, made from the team's "Vistas Val Report.docx" by
+  `tools/make_report_template.py` (sample is git-ignored: real names and photos).
+- Speaker table repeats once per speaker; no speakers = "Nil". Highlights and Key Takeaways are one
+  paragraph per point (takeaways keep the sample's list style). Photos: 2 per row, all the same size
+  (centre-cropped 4:3), in a borderless table. Poster after them (optional).
+- Output: ZIP with Word + PDF.
+- "Draft with AI" (`claim_tools/ai_draft.py`) writes Highlights, Key Takeaways and Summary from notes
+  using Claude (`claude-opus-5-5`). Key: `ANTHROPIC_API_KEY` in Streamlit Secrets (owner adds it; never commit it).
+  Without a key the button is disabled and the team types the text.
+
 ## Hard rules
 - **Never change the layout, fonts or design** of the official templates in `templates/`. Only fill in data.
   - `templates/claim_sheet_template.xlsx`: copied unchanged from the team's "excel claim sampls.xlsx".

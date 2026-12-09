@@ -9,6 +9,7 @@ from claim_tools.activity_report import (ActivityReport, Speaker, build_report_z
                                          check_report, report_dates_text)
 from claim_tools.ai_draft import DraftError, draft_synopsis, find_api_key
 from claim_tools.pdf_convert import PdfConversionError
+from page_common import save_to_records
 
 PHOTO_TYPES = ["jpg", "jpeg", "png", "heic", "heif", "webp"]
 SPEAKER_COLS = ["Name", "Title/Position", "Organization", "Title of Presentation"]
@@ -21,18 +22,7 @@ def _lines(text):
     return [p for p in points if p]
 
 
-def header():
-    """Plain institutional heading shown above every page."""
-    st.markdown(
-        "<div style='text-align:center; line-height:1.4; margin-bottom:0.4rem'>"
-        "<div style='font-size:1.15rem; font-weight:600'>CHRIST (Deemed to be University), Bangalore</div>"
-        "<div style='font-size:1rem'>School of Business and Management</div>"
-        "<div style='font-size:0.9rem; color:#555'>Documentation Team</div></div>",
-        unsafe_allow_html=True)
-    st.divider()
-
-
-def report_page():
+def report_page(storage=None):
     state = st.session_state
     state.setdefault("rep_speakers", pd.DataFrame(columns=SPEAKER_COLS, dtype="string"))
     state.setdefault("rep_result", None)
@@ -164,6 +154,9 @@ def report_page():
                     st.error(str(exc))
                 except Exception as exc:
                     st.error(f"Something went wrong: {exc}")
+            if state.rep_result:
+                save_to_records(storage, "Activity report", title.strip(), report_dates_text(days),
+                                participant_count, state.rep_result[1])
 
     if state.rep_result:
         zip_name, zip_bytes = state.rep_result

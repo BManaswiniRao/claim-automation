@@ -1,4 +1,4 @@
-"""Check a claim and build the final ZIP (Excel + cover letter Word/PDF + attachments PDF)."""
+"""Check a claim and build the final ZIP (Excel + cover letter Word/PDF + attachments PDF + print copy)."""
 import io
 import re
 import tempfile
@@ -9,8 +9,10 @@ from pathlib import Path
 
 from .attachments import build_attachments_pdf
 from .cover_letter import make_fest_letter, make_other_letter
-from .excel_sheet import build_claim_workbook
-from .pdf_convert import docx_to_pdf
+from pypdf import PdfWriter
+
+from .excel_sheet import build_claim_workbook, printable_copy
+from .pdf_convert import PdfConversionError, docx_to_pdf, xlsx_to_pdf
 
 FEST = "Fest"
 OTHER = "Other exemption"
@@ -75,14 +77,30 @@ def safe_name(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()[:60] or "Claim"
 
 
+def make_print_copy(letter_pdf, excel, attachments, out_path):
+    """One PDF to print in one go: cover letter, claim sheet, then attachments.
+    Returns None if the Excel could not be turned into a PDF (the other files are still made)."""
+    try:
+        sheet_pdf = xlsx_to_pdf(printable_copy(excel, out_path.with_name("print sheet.xlsx")))
+    except PdfConversionError:
+        return None
+    writer = PdfWriter()
+    for part in (letter_pdf, sheet_pdf, attachments):
+        if part:
+            writer.append(str(part))
+    with open(out_path, "wb") as f:
+        writer.write(f)
+    return out_path
+
+
 def build_zip(claim: Claim):
     """Returns (zip_filename, zip_bytes). Nothing is kept on disk afterwards."""
     base = safe_name(claim.event_name if claim.claim_type == FEST else claim.subject)
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
         files = []
-        files.append(build_claim_workbook(claim.rows, claim.excel_title,
-                                          tmp / f"{base} - Claim Sheet.xlsx"))
+        excel = build_claim_workbook(claim.rows, claim.excel_title, tmp / f"{base} - Claim Sheet.xlsx")
+        files.append(excel)
         letter_path = tmp / f"{base} - Cover Letter.docx"
         if claim.claim_type == FEST:
             geotag_name, geotag_bytes = claim.geotag
@@ -92,11 +110,17 @@ def build_zip(claim: Claim):
             make_other_letter(claim.letter_date, claim.subject, claim.claim_under,
                               claim.contribution, claim.role, claim.claim_dates, letter_path)
         files.append(letter_path)
-        files.append(docx_to_pdf(letter_path))
+        letter_pdf = docx_to_pdf(letter_path)
+        files.append(letter_pdf)
+        attachments = None
         if claim.claim_type == FEST:
-            files.append(build_attachments_pdf(
+            attachments = build_attachments_pdf(
                 [claim.certificates, claim.email_approval, claim.photos],
-                tmp / f"{base} - Attachments.pdf"))
+                tmp / f"{base} - Attachments.pdf")
+            files.append(attachments)
+        print_copy = make_print_copy(letter_pdf, excel, attachments, tmp / f"{base} - PRINT COPY.pdf")
+        if print_copy:
+            files.insert(0, print_copy)
 
         buffer = io.BytesIO()
         with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as z:

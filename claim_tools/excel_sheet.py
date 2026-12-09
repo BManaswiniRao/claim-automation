@@ -80,3 +80,19 @@ def build_claim_workbook(rows, claim_title: str, out_path) -> Path:
     out_path = Path(out_path)
     wb.save(out_path)
     return out_path
+
+
+def printable_copy(xlsx_path, out_path):
+    """A copy of the claim Excel set to print landscape, one page wide, on A4.
+    Only used to make the print PDF; the Excel given to the team is not changed."""
+    from openpyxl import load_workbook
+    wb = load_workbook(xlsx_path)
+    for ws in wb.worksheets:
+        ws.page_setup.orientation = "landscape"
+        ws.page_setup.paperSize = ws.PAPERSIZE_A4
+        ws.sheet_properties.pageSetUpPr.fitToPage = True
+        ws.page_setup.fitToWidth = 1
+        ws.page_setup.fitToHeight = 0
+        ws.print_options.horizontalCentered = True
+    wb.save(out_path)
+    return Path(out_path)

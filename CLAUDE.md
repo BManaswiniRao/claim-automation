@@ -5,7 +5,23 @@ The college documentation team files attendance claims for students who missed c
 because of a fest or another approved exemption. The team members are **not programmers**.
 Explain everything in simple words and give exact steps.
 
-## What the app does (Python + Streamlit, `app.py`)
+## Pages (`app.py` is only the router)
+- `?event=CODE` → `student_page.py`: students fill their own entry (reg no, name, class, periods per date,
+  both %, certificate for fests). They never see the team pages.
+- Team pages need `TEAM_PASSWORD` (Secrets; no password set = open, fine on the laptop):
+  `claim_page.py` (Attendance claim), `report_page.py` (Activity report),
+  `records_page.py` (Records, also needs `ADMIN_PASSWORD`; on the laptop it is always shown).
+- Shared bits in `page_common.py`.
+
+## Record keeping (`claim_tools/storage.py`)
+- Online: `GoogleStorage` talks to `tools/google_storage_script.gs`, an Apps Script web app in the department
+  Google account (Secrets `STORAGE_URL`, `STORAGE_TOKEN`). It keeps events, student entries and certificates,
+  and every generated claim/report under Drive "SBM Claims & Reports/Records/<year>/", with a Register sheet.
+- Laptop without those secrets: `LocalStorage` in `records/` (git-ignored; real student data).
+- Streamlit Cloud's own disk is wiped on restart, so nothing may be kept there.
+- Saving to records must never block the download (`save_to_records` only warns).
+
+## What the claim page does
 1. Choose claim type: **Fest** or **Other exemption**.
 2. Enter event details.
 3. Add students by typing, or by uploading an Excel/CSV list (`sample_student_list.xlsx` shows the columns).
@@ -14,6 +30,8 @@ Explain everything in simple words and give exact steps.
    - the filled claim Excel
    - the filled cover letter (Word + PDF)
    - Fest only: one attachments PDF in this order: certificates, email approval, event photos
+   - PRINT COPY.pdf: letter + claim sheet + attachments. The sheet PDF is made from a temporary copy set to
+     landscape, one page wide (`printable_copy`); the Excel in the ZIP is unchanged.
 6. A fest claim with any attachment missing shows an error and nothing is generated.
 
 ## Activity Report page (`report_page.py`, chosen at the top of the app)
